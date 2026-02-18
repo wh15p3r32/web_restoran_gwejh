@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restoran Gwejh Interaktif</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h1>Selamat Datang di Restoran Gwejh</h1>
+        <p>
+          Jelajahi menu favoritmu, putar roda keberuntungan, dan ikuti tebak-tebakan
+          seru berhadiah diskon!
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="menu-section" aria-labelledby="menu-makanan-title">
+        <div class="section-heading">
+          <h2 id="menu-makanan-title">Menu Makanan Spesial</h2>
+          <p>Geser ke kanan/kiri untuk lihat semua menu.</p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="nav-btn" data-target="food-track" data-direction="prev" aria-label="Menu makanan sebelumnya">‹</button>
+          <div class="carousel" id="food-track" tabindex="0">
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80" alt="Nasi bowl ayam panggang" />
+              <div class="menu-card__body"><h3>Bowl Ayam Panggang</h3><p>Rp39.000</p></div>
+            </article>
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1400&q=80" alt="Pasta creamy" />
+              <div class="menu-card__body"><h3>Pasta Creamy Truffle</h3><p>Rp45.000</p></div>
+            </article>
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=1400&q=80" alt="Pizza mozzarella" />
+              <div class="menu-card__body"><h3>Pizza Mozzarella</h3><p>Rp52.000</p></div>
+            </article>
+          </div>
+          <button class="nav-btn" data-target="food-track" data-direction="next" aria-label="Menu makanan selanjutnya">›</button>
+        </div>
+      </section>
+
+      <section class="menu-section" aria-labelledby="menu-minuman-title">
+        <div class="section-heading">
+          <h2 id="menu-minuman-title">Menu Minuman Favorit</h2>
+          <p>Ukuran foto sama besar dengan menu makanan.</p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="nav-btn" data-target="drink-track" data-direction="prev" aria-label="Menu minuman sebelumnya">‹</button>
+          <div class="carousel" id="drink-track" tabindex="0">
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1400&q=80" alt="Es kopi susu" />
+              <div class="menu-card__body"><h3>Es Kopi Susu Gwejh</h3><p>Rp24.000</p></div>
+            </article>
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=1400&q=80" alt="Mocktail buah" />
+              <div class="menu-card__body"><h3>Mocktail Tropis</h3><p>Rp28.000</p></div>
+            </article>
+            <article class="menu-card">
+              <img src="https://images.unsplash.com/photo-1542444592-0f8fe3abf5f5?auto=format&fit=crop&w=1400&q=80" alt="Jus jeruk segar" />
+              <div class="menu-card__body"><h3>Fresh Orange Spark</h3><p>Rp22.000</p></div>
+            </article>
+          </div>
+          <button class="nav-btn" data-target="drink-track" data-direction="next" aria-label="Menu minuman selanjutnya">›</button>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="panel">
+          <h2>Alamat Restoran</h2>
+          <p>Jl. Rasa Bahagia No. 88, Bandung, Jawa Barat</p>
+          <p>Buka setiap hari: 10.00 - 22.00 WIB</p>
+        </article>
+        <article class="panel">
+          <h2>Stok Menu Hari Ini</h2>
+          <ul>
+            <li>Bowl Ayam Panggang: <strong id="stok-ayam">18</strong> porsi</li>
+            <li>Pasta Creamy Truffle: <strong id="stok-pasta">11</strong> porsi</li>
+            <li>Pizza Mozzarella: <strong id="stok-pizza">9</strong> porsi</li>
+            <li>Es Kopi Susu Gwejh: <strong id="stok-kopi">20</strong> gelas</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="event-grid">
+        <article class="panel event-panel">
+          <h2>Roda Keberuntungan</h2>
+          <div class="wheel-wrap">
+            <div class="pointer"></div>
+            <div class="wheel" id="wheel"></div>
+          </div>
+          <button id="spin-btn">Putar Sekarang</button>
+          <p id="spin-result" aria-live="polite">Ayo putar untuk dapat hadiah!</p>
+        </article>
+
+        <article class="panel event-panel">
+          <h2>Tebak-Tebakan Restoran</h2>
+          <p class="riddle" id="riddle-text">Aku hangat, berkuah, dan bikin hati tenang. Siapa aku?</p>
+          <div class="quiz-actions">
+            <input type="text" id="riddle-answer" placeholder="Ketik jawabanmu..." />
+            <button id="check-answer">Cek Jawaban</button>
+          </div>
+          <p id="quiz-result" aria-live="polite"></p>
+          <button id="next-riddle" class="ghost">Tebakan Selanjutnya</button>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
